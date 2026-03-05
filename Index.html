@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A Special Question ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ffb199, #ff0844);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Start Screen */
+#startScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    z-index: 999;
+    cursor: pointer;
+    transition: opacity 1.5s ease;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    width: 350px;
+    color: white;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.card img {
+    width: 220px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    margin: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff0055;
+    color: white;
+    box-shadow: 0 0 15px #ff4d6d;
+}
+
+#yesBtn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 30px #ff4d6d;
+}
+
+#noBtn {
+    background: grey;
+    color: white;
+    position: absolute;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">Tap to begin our story ❤️</div>
+
+<div class="card">
+    <img src="herphoto.jpg" alt="Her Photo">
+    <h1>Will you go on a date with me? ❤️</h1>
+    <button id="yesBtn">YES ❤️</button>
+    <button id="noBtn">NO 😅</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Elements
+const startScreen = document.getElementById("startScreen");
+const music = document.getElementById("bgMusic");
+
+// Start Screen Tap
+startScreen.addEventListener("click", function() {
+    music.play();
+    localStorage.setItem("musicPlaying", "true"); // Remember music state
+    startScreen.style.opacity = "0";
+    setTimeout(() => startScreen.style.display = "none", 1500);
+});
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+// NO button escape
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES button → go to yes.html but keep music state
+document.getElementById("yesBtn").addEventListener("click", function(){
+    window.location.href = "yes.html";
+});
+</script>
+
+</body>
+</html>

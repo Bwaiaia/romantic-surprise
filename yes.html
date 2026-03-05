@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>You Said YES ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(18px);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    width: 380px;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+img {
+    width: 250px;
+    border-radius: 20px;
+    margin: 20px 0;
+    box-shadow: 0 0 30px #ff4d6d;
+}
+
+h2 {
+    color: #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you go on a date with me? ❤️</h1>
+    <h2>I knew you would say YES 😎💍</h2>
+    <img src="ourphoto.jpg" alt="Our Photo">
+    <p>Now it's official... Our next beautiful memory begins 💕</p>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Continue music if already playing
+const music = document.getElementById("bgMusic");
+if(localStorage.getItem("musicPlaying") === "true"){
+    music.play().catch(() => {}); // Catch autoplay block on some browsers
+}
+</script>
+
+</body>
+</html>
